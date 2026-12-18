@@ -1,0 +1,28 @@
+{
+  "input_size": [
+    160,
+    160,
+    3
+  ],
+  "input_scaling": "divide pixel values by 255 (0-1), RGB",
+  "outputs": {
+    "fruit": "softmax over 8",
+    "freshness": "softmax over 3"
+  },
+  "fruit_classes": [
+    "Banana",
+    "Bittermelon",
+    "Cucumber",
+    "Eggplant",
+    "Orange",
+    "Papaya",
+    "Pineapple",
+    "Tomato"
+  ],
+  "freshness_classes": [
+    "Fresh",
+    "Semi-Fresh",
+    "Rotten"
+  ],
+  "note": "Indices are 0-based. class_labels.csv fruit IDs are 1-based (index = csv_id - 1); freshness IDs match."
+}
