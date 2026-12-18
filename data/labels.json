@@ -1,0 +1,65 @@
+{
+  "input_size": [
+    160,
+    160
+  ],
+  "fruit_classes": [
+    {
+      "id": 0,
+      "name": "banana",
+      "display": "Banana"
+    },
+    {
+      "id": 1,
+      "name": "bittermelon",
+      "display": "Bittermelon"
+    },
+    {
+      "id": 2,
+      "name": "cucumber",
+      "display": "Cucumber"
+    },
+    {
+      "id": 3,
+      "name": "eggplant",
+      "display": "Eggplant"
+    },
+    {
+      "id": 4,
+      "name": "orange",
+      "display": "Orange"
+    },
+    {
+      "id": 5,
+      "name": "papaya",
+      "display": "Papaya"
+    },
+    {
+      "id": 6,
+      "name": "pineapple",
+      "display": "Pineapple"
+    },
+    {
+      "id": 7,
+      "name": "tomato",
+      "display": "Tomato"
+    }
+  ],
+  "freshness_classes": [
+    {
+      "id": 0,
+      "name": "fresh",
+      "display": "Fresh"
+    },
+    {
+      "id": 1,
+      "name": "semi_fresh",
+      "display": "Semi-Fresh"
+    },
+    {
+      "id": 2,
+      "name": "rotten",
+      "display": "Rotten"
+    }
+  ]
+}

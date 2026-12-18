@@ -1,0 +1,25 @@
+folder_name,fruit,fruit_display,fruit_id,freshness,freshness_display,freshness_id,shelf_life_days,combined_label,num_images,num_aug_prefixed
+Fresh Banana(1-4),banana,Banana,0,fresh,Fresh,0,1-4,banana_fresh,590,411
+Semi fresh banana(4-7),banana,Banana,0,semi_fresh,Semi-Fresh,1,4-7,banana_semi_fresh,590,393
+Rotten banana(7-13),banana,Banana,0,rotten,Rotten,2,7-13,banana_rotten,590,289
+Fresh Bittermelon(1-3),bittermelon,Bittermelon,1,fresh,Fresh,0,1-3,bittermelon_fresh,590,394
+Semi Fresh Bittermelon ( 3-5),bittermelon,Bittermelon,1,semi_fresh,Semi-Fresh,1,3-5,bittermelon_semi_fresh,590,479
+Rotten Bittermelon(5-8),bittermelon,Bittermelon,1,rotten,Rotten,2,5-8,bittermelon_rotten,590,376
+Fresh Cucumber(1-6),cucumber,Cucumber,2,fresh,Fresh,0,1-6,cucumber_fresh,590,450
+Semi Fresh Cucumber(6-12),cucumber,Cucumber,2,semi_fresh,Semi-Fresh,1,6-12,cucumber_semi_fresh,590,367
+Rotten Cucumber(12-20),cucumber,Cucumber,2,rotten,Rotten,2,12-20,cucumber_rotten,590,543
+Fresh eggplant(1-4),eggplant,Eggplant,3,fresh,Fresh,0,1-4,eggplant_fresh,590,354
+Semi_Fresh eggplant(4-8),eggplant,Eggplant,3,semi_fresh,Semi-Fresh,1,4-8,eggplant_semi_fresh,590,336
+Rotten eggplant(8-15),eggplant,Eggplant,3,rotten,Rotten,2,8-15,eggplant_rotten,590,437
+Fresh Orange(1-9),orange,Orange,4,fresh,Fresh,0,1-9,orange_fresh,590,335
+Semi fresh Orange(9-20),orange,Orange,4,semi_fresh,Semi-Fresh,1,9-20,orange_semi_fresh,590,176
+Rotten Orange(20-35),orange,Orange,4,rotten,Rotten,2,20-35,orange_rotten,590,474
+Fresh Papaya(1-4),papaya,Papaya,5,fresh,Fresh,0,1-4,papaya_fresh,590,472
+Semi Fresh Papaya(4-7),papaya,Papaya,5,semi_fresh,Semi-Fresh,1,4-7,papaya_semi_fresh,590,541
+Rotten Papaya(7-12),papaya,Papaya,5,rotten,Rotten,2,7-12,papaya_rotten,590,258
+Fresh pineapple(1-15),pineapple,Pineapple,6,fresh,Fresh,0,1-15,pineapple_fresh,590,370
+Semi fresh Pineapple (15-25),pineapple,Pineapple,6,semi_fresh,Semi-Fresh,1,15-25,pineapple_semi_fresh,590,470
+Rotten Pineapple(25-35),pineapple,Pineapple,6,rotten,Rotten,2,25-35,pineapple_rotten,590,378
+Fresh Tomato(1-10),tomato,Tomato,7,fresh,Fresh,0,1-10,tomato_fresh,590,0
+Semi fresh Tomato(10-24),tomato,Tomato,7,semi_fresh,Semi-Fresh,1,10-24,tomato_semi_fresh,590,298
+Rotten Tomato(24-35),tomato,Tomato,7,rotten,Rotten,2,24-35,tomato_rotten,590,342
