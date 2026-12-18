@@ -192,7 +192,7 @@ This is an illustrative example of the response format, not a real model output.
 | Member | Responsibility |
 |---|---|
 | Aya | Dataset collection, labels and research |
-| Eslam | Dataset analysis and cleaning |
+| Islam | Dataset analysis and cleaning |
 | Eiad | Data preprocessing and loader |
 | Nayera | CNN architecture |
 | Merna | Training and evaluation |
