@@ -9,8 +9,8 @@ Custom multi-output CNN built from scratch (TensorFlow/Keras).
 - **Loss / optimizer:** sparse categorical cross-entropy per head (weights 1.0 / 1.0), Adam (lr 1e-3).
 
 ## Files
-- `notebooks/cnn_notebook.ipynb` – model definition, summary, smoke test, training and loading examples.
-- `trained_model.keras` – best trained model (added after training).
+- `cnn_model.ipynb` – model definition, summary, smoke test, training and loading examples.
+- `../Train/best_model.keras` – best trained model.
 - `labels.json` – class names and order.
 
 ## Load and predict
@@ -19,7 +19,7 @@ import json, numpy as np, tensorflow as tf
 from PIL import Image
 
 labels = json.load(open("labels.json"))
-model = tf.keras.models.load_model("trained_model.keras")
+model = tf.keras.models.load_model("../Train/best_model.keras")
 
 img = Image.open("test.jpg").convert("RGB").resize((160, 160))
 x = np.expand_dims(np.asarray(img, dtype="float32") / 255.0, 0)
@@ -30,7 +30,7 @@ print(labels["freshness_classes"][si], float(out["freshness"][0][si]))
 ```
 
 ## Training results
-Not available yet: the model has not been trained on the real dataset. Add Accuracy/Loss curves and test metrics here after training (see Merna's `training_history.png` and `evaluation_report.txt`).
+Evaluated on the held-out test split (740 original images): fruit type 99.05% accuracy (macro F1 0.989), freshness 86.62% accuracy (macro F1 0.867). Curves and per-class tables are in `../Train/training_history.png`, `../Train/confusion_matrices.png` and `../Train/evaluation_report.txt`.
 
 ## Notes
 - Many dataset images are offline-augmented (`aug_` prefix). Splits must keep an original image and its augmented copies in the same partition, otherwise the reported accuracy will be inflated.

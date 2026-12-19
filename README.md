@@ -89,7 +89,7 @@ Result: 14,120 valid images → **10,023 train / 744 validation / 740 test** (se
 FreshScan/
 ├── data/
 │   ├── processed_data/
-│   │   ├── 01_dataset_analysis.ipynb   # class distribution, sample images, quality checks (run in Colab)
+│   │   ├── 01_dataset_analysis.ipynb   # class distribution, sample images, quality checks (Colab)
 │   │   ├── preprocessing.py            # manifest, dedup, group-aware split, leakage check
 │   │   └── data_loader.py              # tf.data pipeline (RGB, 160×160, /255, augmentation)
 │   ├── labels.json / class_labels.csv  # class names and order
@@ -97,6 +97,7 @@ FreshScan/
 ├── model/
 │   ├── CNN/                            # architecture notebook, labels.json, model summary
 │   └── Train/
+│       ├── FreshScan_Colab.ipynb       # end-to-end Colab notebook: preprocessing, training, evaluation
 │       ├── train.py                    # training with early stopping + best checkpoint
 │       ├── evaluate.py                 # accuracy / precision / recall / F1 + confusion matrices
 │       ├── best_model.keras            # trained weights (Keras)
@@ -123,9 +124,9 @@ FreshScan/
 
 ## How to reproduce
 
-### Option 1 – Google Colab (GPU)
+### Option 1 – Google Colab (recommended, GPU)
 
-The dataset-analysis notebook (`data/processed_data/01_dataset_analysis.ipynb`) is written for Colab: it downloads the dataset ZIP from Google Drive itself, so just choose **Runtime → Run all**. For training, use Option 2 inside a Colab cell (upload the dataset ZIP, then run the three commands below). Training took roughly 30 epochs at about 75 s per epoch on a Colab GPU.
+Open [`model/Train/FreshScan_Colab.ipynb`](model/Train/FreshScan_Colab.ipynb) in Colab, choose **Runtime → Change runtime type → GPU**, then run the cells in order. The notebook writes the project scripts itself, asks you to upload the dataset ZIP, builds the leakage-free splits, trains and evaluates, and offers the results as a ZIP. Training took roughly 30 epochs at about 70 s per epoch on a Colab GPU. The dataset-analysis notebook (`data/processed_data/01_dataset_analysis.ipynb`) is a separate Colab notebook that downloads the data from Google Drive by itself.
 
 ### Option 2 – command line
 

@@ -1,0 +1,8 @@
+# Light install for free hosting (Render free = 512 MB RAM). No TensorFlow.
+# Use with:  FRESHSCAN_MODEL_PATH=outputs/best_model.tflite
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pillow>=10.0
+numpy>=1.26
+ai-edge-litert>=1.0
