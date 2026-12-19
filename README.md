@@ -5,7 +5,7 @@ FreshScan looks at a photo of a fruit or vegetable and tells you **what it is** 
 - **Produce type** (8 classes): Banana, Bittermelon, Cucumber, Eggplant, Orange, Papaya, Pineapple, Tomato
 - **Freshness stage** (3 classes): Fresh, Semi-Fresh, Rotten
 
-The model is a **custom multi-output CNN trained from scratch** (no pre-trained weights), with one shared feature extractor and two Softmax heads. The planned app is a React frontend talking to a FastAPI backend.
+The model is a **custom multi-output CNN trained from scratch** (no pre-trained weights), with one shared feature extractor and two Softmax heads. The app is a React (Vite) frontend, deployed on Vercel, talking to a FastAPI backend, deployed on Render.
 
 > FreshScan is a visual classification prototype built for a university project. It is **not** a food-safety test and must not be used to decide whether food is safe to eat.
 
@@ -89,32 +89,43 @@ Result: 14,120 valid images → **10,023 train / 744 validation / 740 test** (se
 FreshScan/
 ├── data/
 │   ├── processed_data/
-│   │   ├── 01_dataset_analysis.ipynb   # class distribution, sample images, quality checks
+│   │   ├── 01_dataset_analysis.ipynb   # class distribution, sample images, quality checks (run in Colab)
 │   │   ├── preprocessing.py            # manifest, dedup, group-aware split, leakage check
 │   │   └── data_loader.py              # tf.data pipeline (RGB, 160×160, /255, augmentation)
-│   └── sample_images/                  # example images for testing (to be added)
+│   ├── labels.json / class_labels.csv  # class names and order
+│   └── sample_images/                  # example images for testing
 ├── model/
 │   ├── CNN/                            # architecture notebook, labels.json, model summary
 │   └── Train/
 │       ├── train.py                    # training with early stopping + best checkpoint
 │       ├── evaluate.py                 # accuracy / precision / recall / F1 + confusion matrices
-│       ├── best_model.keras            # trained weights
+│       ├── best_model.keras            # trained weights (Keras)
 │       ├── evaluation_report.txt
 │       ├── confusion_matrices.png
 │       └── training_history.png
-├── backend/                            # FastAPI service (to be added)
-├── frontend/                           # React app (to be added)
-├── tests/                              # integration tests (to be added)
-└── docs/                               # project documentation (to be added)
+├── backend/                            # FastAPI service
+│   ├── main.py                         # app, /health and /predict endpoints, upload validation
+│   ├── prediction.py                   # model loading (Keras or TFLite) and inference
+│   ├── cnn_model.py, preprocessing.py  # shared class lists and image preprocessing
+│   ├── requirements.txt                # full install (TensorFlow)
+│   ├── requirements-lite.txt           # light install for free hosting (TFLite, no TensorFlow)
+│   ├── test_api.py, test_deployment.py # backend tests
+│   ├── api_documentation.md
+│   └── outputs/best_model.tflite       # light model used in deployment
+├── frontend/                           # React + Vite app (src/Home.jsx, Result.jsx, App.jsx)
+│   └── .env.example                    # VITE_API_URL
+├── tests/                              # integration tests
+├── docs/                               # demo script and presentation
+└── DEPLOYMENT.md                       # Render + Vercel deployment steps
 ```
 
 ---
 
 ## How to reproduce
 
-### Option 1 – Google Colab (recommended, GPU)
+### Option 1 – Google Colab (GPU)
 
-Open the Colab notebook (`FreshScan_Colab.ipynb`), choose **Runtime → Change runtime type → GPU**, then run the cells in order. The notebook writes the project scripts itself, asks you to upload the dataset ZIP, builds the splits, trains and evaluates. Training took roughly 30 epochs at about 75 s per epoch on a Colab GPU.
+The dataset-analysis notebook (`data/processed_data/01_dataset_analysis.ipynb`) is written for Colab: it downloads the dataset ZIP from Google Drive itself, so just choose **Runtime → Run all**. For training, use Option 2 inside a Colab cell (upload the dataset ZIP, then run the three commands below). Training took roughly 30 epochs at about 75 s per epoch on a Colab GPU.
 
 ### Option 2 – command line
 
@@ -161,9 +172,9 @@ The preprocessing must match training exactly: RGB, 160×160, divided by 255. Th
 
 ---
 
-## API contract (planned)
+## API
 
-The backend will accept an uploaded image and return:
+`GET /health` reports whether the model is loaded. `POST /predict` accepts an uploaded image (JPEG, PNG, BMP or WEBP, up to 10 MB by default) and returns:
 
 ```json
 {
@@ -174,7 +185,29 @@ The backend will accept an uploaded image and return:
 }
 ```
 
-This is an illustrative example of the response format, not a real model output.
+This is an illustrative example of the response format, not a real model output. Full details are in [`backend/api_documentation.md`](backend/api_documentation.md).
+
+---
+
+## Running and deploying the app
+
+Backend (local):
+
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000     # docs at http://localhost:8000/docs
+```
+
+Frontend (local):
+
+```bash
+cd frontend
+npm install
+npm run dev                               # reads VITE_API_URL (see .env.example)
+```
+
+Free deployment: the backend runs on Render using the light TFLite model (`backend/outputs/best_model.tflite`, `requirements-lite.txt`, no TensorFlow) and the frontend runs on Vercel with `VITE_API_URL` pointing at the Render service. Step-by-step instructions, environment variables and CORS setup are in [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 ---
 
